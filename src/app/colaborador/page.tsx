@@ -1,4 +1,5 @@
-import { mockAnnouncements, mockChecklist, mockEvents, mockShift, mockTasks } from '@/lib/mockData';
+import React, { useEffect, useState } from 'react';
+import { mockAnnouncements, mockChecklist, mockEvents, mockShift } from '@/lib/mockData';
 
 function StatusBadge({ status }: { status: string }) {
   const color = status === 'Em andamento' ? 'bg-amber-500/20 text-amber-300' : status === 'Concluída' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700/80 text-slate-200';
@@ -7,6 +8,15 @@ function StatusBadge({ status }: { status: string }) {
 }
 
 export default function ColaboradorPage() {
+  const [ClientTaskBoard, setClientTaskBoard] = useState<null | React.ComponentType>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const mod = require('@/components/TaskBoard');
+    setClientTaskBoard(() => mod.default);
+  }, []);
+
   return (
     <main className="min-h-screen px-6 py-10">
       <div className="mx-auto max-w-6xl space-y-6">
@@ -27,29 +37,8 @@ export default function ColaboradorPage() {
 
         <section className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
           <div className="space-y-6">
-            <div className="rounded-3xl border border-white/10 bg-surface2/95 p-6 shadow-lg shadow-black/10">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm uppercase tracking-[0.3em] text-violet-300">Tarefas do dia</p>
-                  <h2 className="mt-3 text-2xl font-semibold text-white">Sua lista de prioridades</h2>
-                </div>
-                <span className="rounded-2xl bg-slate-800 px-3 py-1 text-sm text-slate-300">3 itens</span>
-              </div>
-
-              <div className="mt-6 space-y-4">
-                {mockTasks.map((task) => (
-                  <div key={task.id} className="rounded-3xl border border-white/10 bg-surface/90 p-4">
-                    <div className="flex items-center justify-between gap-4">
-                      <div>
-                        <p className="text-sm font-semibold text-white">{task.title}</p>
-                        <p className="mt-1 text-xs text-slate-400">{task.sector} • {task.due}</p>
-                      </div>
-                      <StatusBadge status={task.status} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            {/* Task board with CRUD and filters (client-side) */}
+            <div>{ClientTaskBoard ? <ClientTaskBoard /> : null}</div>
 
             <div className="rounded-3xl border border-white/10 bg-surface2/95 p-6 shadow-lg shadow-black/10">
               <p className="text-sm uppercase tracking-[0.3em] text-violet-300">Checklist beliche do setor</p>
