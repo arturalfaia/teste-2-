@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String    @id @default(cuid())
+  name        String
+  email       String    @unique
+  password    String
+  role        String
+  status      String    @default("ACTIVE")
+  unit        Unit      @relation(fields: [unitId], references: [id])
+  unitId      String
+  department  Department? @relation(fields: [departmentId], references: [id])
+  departmentId String?
+  position    Position?  @relation(fields: [positionId], references: [id])
+  positionId  String?
+  tasks       Task[]
+  ownedChecklists Checklist[]
+  shifts      Shift[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+
+model Unit {
+  id        String   @id @default(cuid())
+  name      String
+  location  String?
+  users     User[]
+  tasks     Task[]
+  shifts    Shift[]
+  events    Event[]
+  announcements Announcement[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Department {
+  id        String   @id @default(cuid())
+  name      String
+  users     User[]
+  tasks     Task[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Position {
+  id        String   @id @default(cuid())
+  name      String
+  users     User[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Task {
+  id          String      @id @default(cuid())
+  title       String
+  description String?
+  status      String    @default("PENDING")
+  priority    String    @default("MEDIUM")
+  dueDate     DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  assignee    User?        @relation(fields: [assigneeId], references: [id])
+  assigneeId  String?
+  department  Department?  @relation(fields: [departmentId], references: [id])
+  departmentId String?
+  unit        Unit         @relation(fields: [unitId], references: [id])
+  unitId      String
+  event       Event?       @relation(fields: [eventId], references: [id])
+  eventId     String?
+  checklist   Checklist?   @relation(fields: [checklistId], references: [id])
+  checklistId String?
+  sops        SOP[] @relation("TaskSOP")
+}
+
+model Checklist {
+  id          String          @id @default(cuid())
+  name        String
+  sector      String
+  recurrence  String?
+  owner       User?           @relation(fields: [ownerId], references: [id])
+  ownerId     String?
+  items       ChecklistItem[]
+  tasks       Task[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+}
+
+model ChecklistItem {
+  id          String    @id @default(cuid())
+  label       String
+  completed   Boolean   @default(false)
+  checklist   Checklist @relation(fields: [checklistId], references: [id])
+  checklistId String
+}
+
+model SOP {
+  id          String    @id @default(cuid())
+  title       String
+  sector      String
+  steps       String
+  task        Task?     @relation("TaskSOP", fields: [taskId], references: [id])
+  taskId      String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Shift {
+  id        String   @id @default(cuid())
+  date      DateTime
+  startTime DateTime
+  endTime   DateTime?
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  unit      Unit     @relation(fields: [unitId], references: [id])
+  unitId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Event {
+  id        String   @id @default(cuid())
+  name      String
+  startDate DateTime
+  endDate   DateTime?
+  status    String
+  unit      Unit     @relation(fields: [unitId], references: [id])
+  unitId    String
+  tasks     Task[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  body      String
+  target    String
+  unit      Unit     @relation(fields: [unitId], references: [id])
+  unitId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

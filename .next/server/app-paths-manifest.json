@@ -1,0 +1,7 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/colaborador/page": "app/colaborador/page.js",
+  "/gestor/page": "app/gestor/page.js",
+  "/page": "app/page.js"
+}
