@@ -13,5 +13,7 @@ Savanna OS MVP scaffold.
 
 - Use a production database in Vercel, not `file:./dev.db`.
 - Set `DATABASE_URL` as a Vercel environment variable.
+- Choose Framework Preset: Vite.
+- Set Output Directory: `dist`.
 - Deploy the repo to Vercel; the project builds with `npm run build`.
 

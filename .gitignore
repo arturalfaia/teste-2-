@@ -4,6 +4,8 @@ node_modules/
 # next.js
 .next/
 out/
+# Vite build
+/dist/
 
 # environment
 .env

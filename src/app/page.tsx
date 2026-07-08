@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 
 const features = [
   { title: 'Colaborador', description: 'Tarefas do dia, turno e checklist', href: '/colaborador' },
@@ -20,7 +20,7 @@ export default function HomePage() {
 
         <div className="grid gap-4 md:grid-cols-3">
           {features.map((feature) => (
-            <Link key={feature.title} href={feature.href} className="rounded-3xl border border-white/10 bg-surface2/95 p-6 transition hover:border-violet-300/40 hover:bg-surface2">
+            <Link key={feature.title} to={feature.href} className="rounded-3xl border border-white/10 bg-surface2/95 p-6 transition hover:border-violet-300/40 hover:bg-surface2">
               <p className="text-sm uppercase tracking-[0.2em] text-violet-300">{feature.title}</p>
               <h2 className="mt-4 text-xl font-semibold text-white">{feature.title}</h2>
               <p className="mt-3 text-sm leading-6 text-slate-300">{feature.description}</p>
